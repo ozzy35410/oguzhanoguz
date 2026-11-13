@@ -153,7 +153,7 @@ function Education() {
     {
       company: 'KTH Royal Institute of Technology',
       title: 'Master of Science in Information and Network Engineering (Multimedia Processing and Analysis track)',
-      description: 'GPA: 4.88/5',
+      description: 'GPA: 4.94/5',
       logo: logoKth,
       start: '2025',
       end: '2027',
