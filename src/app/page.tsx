@@ -229,6 +229,14 @@ const highlightedProjects: Array<{
   status?: string
 }> = [
   {
+    title: 'Gaussian Splatting-Based 3D Reconstruction from 2D Ultrasound Images',
+    eyebrow: "Master's Thesis · KTH / ETH Zurich",
+    note: 'Ultrasound · 3D reconstruction · Gaussian splatting',
+    description:
+      'Investigating how Gaussian splatting can reconstruct 3D ultrasound volumes from 2D images, with a focus on accuracy and robustness under sparse or uncertain scan conditions.',
+    status: 'Planned · February - August 2027',
+  },
+  {
     title: 'Degeneracy-Aware LiDAR-Visual-Inertial SLAM',
     eyebrow: 'KTH Project · July 2026 - Present',
     note: 'LiDAR + camera + IMU · state estimation',
@@ -252,22 +260,6 @@ const highlightedProjects: Array<{
     description:
       'An onboard-sensor VR tracking system that estimates six-degree-of-freedom head motion without external tracking hardware.',
     href: '/projects/inside-out-tracking-sensor-suite',
-  },
-  {
-    title: 'Activity Recognition with a Hidden Markov Model',
-    eyebrow: 'EQ2341 Pattern Recognition and Machine Learning',
-    note: 'Accelerometer · sequence model',
-    description:
-      'A Gaussian HMM for recognizing standing, walking, and running from phone accelerometer data.',
-    href: '/projects/activity-recognition-using-a-baum-welch-trained-hidden-markov-model',
-  },
-  {
-    title: 'Video Coding with Motion Compensation',
-    eyebrow: 'EQ2330 Image and Video Processing',
-    note: 'Motion compensation · rate-distortion',
-    description:
-      'A comparison of intra-only, conditional-replenishment, and motion-compensated video coding methods.',
-    href: '/projects/video-coding-intra-conditional-replenishment-motion-compensation',
   },
 ]
 
