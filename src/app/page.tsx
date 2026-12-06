@@ -79,6 +79,14 @@ function ArrowDownIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
+function AwardIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M8 3h8v4a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 11v5m-4 4h8m-7-4h6v4" className="stroke-zinc-400 dark:stroke-zinc-500" />
+    </svg>
+  )
+}
+
 function SocialLink({
   icon: Icon,
   ...props
@@ -150,16 +158,9 @@ function Role({ role }: { role: Role }) {
 function Education() {
   let education: Array<Role> = [
     {
-      company: 'ETH Zurich',
-      title: "Master's thesis research at the Biomedical Image Computing Group",
-      description: 'Zeno Karl Schindler Foundation Master Thesis Grant',
-      start: { label: 'Feb 2027', dateTime: '2027-02' },
-      end: { label: 'Jul 2027', dateTime: '2027-07' },
-    },
-    {
       company: 'KTH Royal Institute of Technology',
       title: 'Master of Science in Information and Network Engineering (Multimedia Processing and Analysis track)',
-      description: 'GPA: 4.94/5 · One-year scholarship',
+      description: 'GPA: 4.94/5.00',
       logo: logoKth,
       start: { label: 'Aug 2025', dateTime: '2025-08' },
       end: { label: 'Jul 2027', dateTime: '2027-07' },
@@ -167,7 +168,7 @@ function Education() {
     {
       company: 'Middle East Technical University',
       title: 'Bachelor of Science in Electrical–Electronics Engineering',
-      description: 'GPA: 3.57/4',
+      description: 'GPA: 3.57/4.00 | Class Rank: 28/396',
       logo: logoMetu,
       start: { label: 'Sep 2020', dateTime: '2020-09' },
       end: { label: 'Jun 2025', dateTime: '2025-06' },
@@ -192,6 +193,13 @@ function Education() {
 function Work() {
   let work: Array<Role> = [
     {
+      company: 'ETH Zurich',
+      title: "Incoming Master's Thesis Researcher · Biomedical Image Computing Group",
+      description: "Master's thesis research on Gaussian Splatting-based 3D ultrasound reconstruction under the supervision of Dr. Ertunç Erdil.",
+      start: { label: 'Feb 2027', dateTime: '2027-02' },
+      end: { label: 'Jul 2027 (Expected)', dateTime: '2027-07' },
+    },
+    {
       company: 'DEICO Engineering Inc.',
       title: 'Test Engineering Internship - Developed C# control and test interfaces for communication-protocol devices',
       logo: logoDeico,
@@ -211,7 +219,7 @@ function Work() {
     <div className="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40">
       <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
         <BriefcaseIcon className="h-6 w-6 flex-none" />
-        <span className="ml-3">Work Experience</span>
+        <span className="ml-3">Research &amp; Professional Experience</span>
       </h2>
       <ol className="mt-6 space-y-4">
         {work.map((role, roleIndex) => (
@@ -222,6 +230,46 @@ function Work() {
         Download CV
         <ArrowDownIcon className="h-4 w-4 stroke-zinc-400 transition group-active:stroke-zinc-600 dark:group-hover:stroke-zinc-50 dark:group-active:stroke-zinc-50" />
       </Button>
+    </div>
+  )
+}
+
+function HonorsAndAwards() {
+  const awards = [
+    {
+      title: "Master's Thesis Grant",
+      institution: 'Zeno Karl Schindler Foundation',
+      date: 'December 2026',
+      dateTime: '2026-12',
+      description: "Awarded to support master's thesis research at ETH Zurich, Switzerland.",
+    },
+    {
+      title: 'KTH One-Year Scholarship',
+      institution: 'KTH Royal Institute of Technology',
+      date: 'May 2026',
+      dateTime: '2026-05',
+      description: "Awarded for outstanding academic performance during the master's programme.",
+    },
+  ]
+
+  return (
+    <div className="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40">
+      <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+        <AwardIcon className="h-6 w-6 flex-none" />
+        <span className="ml-3">Honors &amp; Awards</span>
+      </h2>
+      <ol className="mt-6 space-y-6">
+        {awards.map((award) => (
+          <li key={award.title}>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+              <h3 className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{award.title}</h3>
+              <time dateTime={award.dateTime} className="text-xs text-zinc-400 dark:text-zinc-500">{award.date}</time>
+            </div>
+            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{award.institution}</p>
+            <p className="mt-1 text-xs leading-5 text-zinc-500 dark:text-zinc-400">{award.description}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   )
 }
@@ -240,7 +288,7 @@ const highlightedProjects: Array<{
     note: 'Ultrasound · 3D reconstruction · Gaussian splatting',
     description:
       'Investigating how Gaussian splatting can reconstruct 3D ultrasound volumes from 2D images, with a focus on accuracy and robustness under sparse or uncertain scan conditions.',
-    status: 'Planned · February - August 2027',
+    status: 'Planned · February – July 2027',
   },
   {
     title: 'Degeneracy-Aware LiDAR-Visual-Inertial SLAM',
@@ -333,6 +381,7 @@ export default function Home() {
           </div>
           <div className="space-y-10 lg:pl-16 xl:pl-24">
             <Work />
+            <HonorsAndAwards />
           </div>
         </div>
       </Container>
