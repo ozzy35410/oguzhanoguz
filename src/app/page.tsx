@@ -96,7 +96,7 @@ interface Role {
   company: string
   title: string
   description?: string
-  logo: ImageProps['src']
+  logo?: ImageProps['src']
   start: string | { label: string; dateTime: string }
   end: string | { label: string; dateTime: string }
 }
@@ -113,12 +113,11 @@ function Role({ role }: { role: Role }) {
   return (
     <li className="flex gap-4">
       <div className="relative mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-white dark:ring-0 overflow-hidden">
-        <Image 
-          src={role.logo} 
-          alt="" 
-          className="h-8 w-8 object-contain rounded-full" 
-          unoptimized 
-        />
+        {role.logo ? (
+          <Image src={role.logo} alt="" className="h-8 w-8 object-contain rounded-full" unoptimized />
+        ) : (
+          <span aria-hidden="true" className="text-xs font-bold tracking-tight text-zinc-700 dark:text-zinc-700">ETH</span>
+        )}
       </div>
       <dl className="flex flex-auto flex-wrap gap-x-2">
         <dt className="sr-only">Company</dt>
@@ -151,20 +150,27 @@ function Role({ role }: { role: Role }) {
 function Education() {
   let education: Array<Role> = [
     {
+      company: 'ETH Zurich',
+      title: "Master's thesis research at the Biomedical Image Computing Group",
+      description: 'Zeno Karl Schindler Foundation Master Thesis Grant',
+      start: { label: 'Feb 2027', dateTime: '2027-02' },
+      end: { label: 'Jul 2027', dateTime: '2027-07' },
+    },
+    {
       company: 'KTH Royal Institute of Technology',
       title: 'Master of Science in Information and Network Engineering (Multimedia Processing and Analysis track)',
-      description: 'GPA: 4.94/5',
+      description: 'GPA: 4.94/5 · One-year scholarship',
       logo: logoKth,
-      start: '2025',
-      end: '2027',
+      start: { label: 'Aug 2025', dateTime: '2025-08' },
+      end: { label: 'Jul 2027', dateTime: '2027-07' },
     },
     {
       company: 'Middle East Technical University',
       title: 'Bachelor of Science in Electrical–Electronics Engineering',
       description: 'GPA: 3.57/4',
       logo: logoMetu,
-      start: '2020',
-      end: '2025',
+      start: { label: 'Sep 2020', dateTime: '2020-09' },
+      end: { label: 'Jun 2025', dateTime: '2025-06' },
     },
   ]
 
