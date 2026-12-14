@@ -24,6 +24,13 @@ const graduationProject = {
 
 const termProjects = [
   {
+    name: 'Deep Learning for Joint Channel Estimation and Signal Detection in OFDM Systems',
+    period: 'Spring 2025',
+    description: 'Developed and evaluated a neural network receiver for QPSK-OFDM using simulated wireless channels, examining bit error rates under several challenging conditions.',
+    course: 'EE436 Communications II',
+    status: 'Completed'
+  },
+  {
     name: 'Signal Classification with Deep Learning',
     period: 'Fall 2024',
     description: 'Trained a ResNet to classify five analog modulation types from simulated I/Q signals, then examined how SNR and carrier-frequency offset affect the results.',
