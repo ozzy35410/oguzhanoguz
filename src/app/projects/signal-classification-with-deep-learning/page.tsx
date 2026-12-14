@@ -70,6 +70,9 @@ export default function SignalClassificationProject() {
               <p>
                 The model was trained using this dataset and demoed with Pluto SDR.
               </p>
+              <p>
+                <a href="https://github.com/Sinabev/plutosdr-modulation-classification" target="_blank" rel="noopener noreferrer">View project on GitHub</a>
+              </p>
             </div>
 
             {/* Project Report */}

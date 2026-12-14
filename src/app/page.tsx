@@ -241,6 +241,8 @@ function HonorsAndAwards() {
       institution: 'Zeno Karl Schindler Foundation',
       date: 'December 2026',
       dateTime: '2026-12',
+      amount: 'CHF 12,200',
+      awardType: 'Research Grant',
       description: "Awarded to support master's thesis research at ETH Zurich, Switzerland.",
     },
     {
@@ -248,6 +250,8 @@ function HonorsAndAwards() {
       institution: 'KTH Royal Institute of Technology',
       date: 'May 2026',
       dateTime: '2026-05',
+      amount: 'SEK 180,000',
+      awardType: 'Tuition Fee Waiver',
       description: "Awarded for outstanding academic performance during the master's programme.",
     },
   ]
@@ -266,6 +270,7 @@ function HonorsAndAwards() {
               <time dateTime={award.dateTime} className="text-xs text-zinc-400 dark:text-zinc-500">{award.date}</time>
             </div>
             <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{award.institution}</p>
+            <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-300"><strong>{award.amount}</strong> · {award.awardType}</p>
             <p className="mt-1 text-xs leading-5 text-zinc-500 dark:text-zinc-400">{award.description}</p>
           </li>
         ))}

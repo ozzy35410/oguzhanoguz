@@ -70,6 +70,9 @@ export default function FHSSProject() {
               <p>
                 The receiver performs pivot-and-end tone detection, band-pass and band-stop filtering, and FFT-based demodulation of the hopped signal to recover the original message. Interactive GUIs enable real-time adjustment of parameters and visualization of spectrograms during both transmission and reception.
               </p>
+              <p>
+                <a href="https://github.com/Sinabev/fhss-audio-communication" target="_blank" rel="noopener noreferrer">View project on GitHub</a>
+              </p>
             </div>
 
             {/* Project Report */}
