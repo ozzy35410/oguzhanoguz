@@ -7,6 +7,8 @@ import { Container } from '@/components/Container'
 import { GitHubIcon } from '@/components/SocialIcons'
 import { dd2414 } from '@/lib/dd2414'
 import { ProjectDocuments, ReplayComparison } from './Experiments'
+import { getResults } from './results'
+import { ResultsTable } from './ResultsTable'
 
 export const metadata: Metadata = {
   title: dd2414.title,
@@ -18,6 +20,7 @@ const heading =
 const caption = 'text-sm leading-6 text-zinc-600 dark:text-zinc-400'
 
 export default function VisualOdometryProject() {
+  const results = getResults()
   return (
     <Container className="mt-12 sm:mt-20">
       <article className="text-zinc-600 dark:text-zinc-400">
@@ -82,7 +85,7 @@ export default function VisualOdometryProject() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <GitHubIcon className="h-4 w-4 fill-current" /> Source code
+                <GitHubIcon className="h-4 w-4 fill-current" /> GitHub (private)
               </Button>
               <a
                 className="self-center text-sm font-medium text-teal-700 hover:underline dark:text-teal-400"
@@ -136,9 +139,15 @@ export default function VisualOdometryProject() {
             examples below, I replayed each recording from five starting times,
             0.1 seconds apart. I kept the LiDAR and IMU settings fixed and
             compared my tuned FAST-LIO2 baseline (K3) with the final camera
-            version (TRS).
+            version (TRS).{' '}
+            <a
+              className="font-medium text-teal-700 hover:underline dark:text-teal-400"
+              href="#results"
+            >
+              See all eight results ↓
+            </a>
           </p>
-          <ReplayComparison />
+          <ReplayComparison results={results} />
         </section>
 
         <section className="mt-14 border-t border-zinc-200 pt-10 dark:border-zinc-800">
@@ -151,23 +160,25 @@ export default function VisualOdometryProject() {
           </p>
           <figure className="mt-6">
             <a
-              href="/dd2414/filter.png"
+              href="/dd2414/filter.png?v=2"
               target="_blank"
               rel="noopener noreferrer"
               className="block rounded-xl border border-zinc-200 bg-white p-2 sm:p-6 dark:border-zinc-700"
             >
               <Image
-                src="/dd2414/filter.png"
-                width={1601}
-                height={542}
+                src="/dd2414/filter.png?v=2"
+                width={3612}
+                height={1382}
                 unoptimized
                 className="w-full"
                 alt="System diagram. The new camera branch matches ALIKED keypoints to 3D landmarks. Pixel errors and LiDAR plane distances feed the same iterated Kalman update. Open full size."
               />
             </a>
             <figcaption className={`mt-2 ${caption}`}>
-              I kept the LiDAR map and visual landmarks separate. Both
-              contribute measurements to the same iterated Kalman filter.
+              The LiDAR map supplies point-to-plane distances (z<sub>L</sub>)
+              and the landmark map supplies pixel errors (z<sub>C</sub>). The
+              Jacobians (H) describe how these errors change as the filter
+              adjusts its state. Both maps feed one update.
             </figcaption>
           </figure>
           <div className="mt-8 grid gap-7 leading-7 lg:grid-cols-2 lg:gap-12">
@@ -208,6 +219,8 @@ export default function VisualOdometryProject() {
             </div>
           </div>
         </section>
+
+        <ResultsTable results={results} />
 
         <section className="mt-12 max-w-3xl">
           <h2 className={heading}>What I would test next</h2>

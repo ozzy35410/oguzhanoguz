@@ -3,16 +3,14 @@
 import Image from 'next/image'
 import { useState } from 'react'
 
-// Values in metres, ordered by replay offset. Slides 17, 21 and 24.
+import type { Result } from './results'
+
 const recordings = [
   {
     id: 'exp18',
     label: 'Two flights',
     title: 'The biggest gain was in vertical motion',
     metric: 'Position RMSE',
-    off: ['0.174', '0.151', '0.147', '0.201', '0.112'],
-    on: ['0.116', '0.100', '0.106', '0.141', '0.101'],
-    median: ['0.151', '0.106'],
     summary:
       'Position error fell at every start. On the first flight, median vertical motion error over one second fell from 8.2 to 3.1 cm. On the second it changed from 8.9 to 9.1 cm. Rotation error rose slightly across the recording.',
     reference:
@@ -24,9 +22,6 @@ const recordings = [
     label: 'Close wall',
     title: 'The camera helped even though it went quiet at the wall',
     metric: 'Survey RMSE',
-    off: ['>5', 'Stop', '>5', '>5', '>5'],
-    on: ['0.829', '0.826', '0.810', '1.272', '0.696'],
-    median: ['>5', '0.826'],
     summary:
       'With the camera off, four runs drifted by more than five metres and one stopped early. All five camera runs finished. Yet from 120 to 130 s, no keypoint received usable depth in any run. The camera contributed no updates during that interval.',
     reference:
@@ -38,9 +33,6 @@ const recordings = [
     label: 'Drift',
     title: 'A small change in start time reversed the outcome',
     metric: 'Position RMSE',
-    off: ['0.853', '2.305', '0.621', '0.768', '0.780'],
-    on: ['0.526', '1.120', '2.296', '0.745', '1.678'],
-    median: ['0.780', '1.120'],
     summary:
       'The camera helped in three of five pairs, yet its median error was higher. During the same 6.6 seconds without visual updates, two camera runs drifted by 0.13 and 5.44 m. I suspect earlier updates changed the state and map entering the gap. The cause remains open.',
     reference:
@@ -49,8 +41,11 @@ const recordings = [
   },
 ]
 
-export function ReplayComparison() {
+export function ReplayComparison({ results }: { results: Result[] }) {
   const [selected, setSelected] = useState(recordings[0])
+  const result = results.find((row) => row.id === selected.id)
+  if (!result) throw new Error(`Missing replay results for ${selected.id}`)
+  const { k3, trs } = result
   return (
     <div className="mt-7">
       <div
@@ -116,13 +111,13 @@ export function ReplayComparison() {
               </tr>
             </thead>
             <tbody>
-              {selected.off.map((off, i) => (
+              {k3.values.map((off, i) => (
                 <tr key={i}>
                   <th scope="row" className="py-0.5 text-left font-normal">
                     +{(i / 10).toFixed(1)} s
                   </th>
                   <td>{off}</td>
-                  <td>{selected.on[i]}</td>
+                  <td>{trs.values[i]}</td>
                 </tr>
               ))}
             </tbody>
@@ -131,8 +126,8 @@ export function ReplayComparison() {
                 <th scope="row" className="py-1 text-left">
                   Median
                 </th>
-                <td>{selected.median[0]}</td>
-                <td>{selected.median[1]}</td>
+                <td>{k3.median}</td>
+                <td>{trs.median}</td>
               </tr>
             </tfoot>
           </table>
