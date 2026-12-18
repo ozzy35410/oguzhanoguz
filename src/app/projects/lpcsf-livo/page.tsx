@@ -85,7 +85,7 @@ export default function VisualOdometryProject() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <GitHubIcon className="h-4 w-4 fill-current" /> GitHub (private)
+                <GitHubIcon className="h-4 w-4 fill-current" /> Source code
               </Button>
               <a
                 className="self-center text-sm font-medium text-teal-700 hover:underline dark:text-teal-400"
