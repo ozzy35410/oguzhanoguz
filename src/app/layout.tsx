@@ -8,6 +8,13 @@ import { Layout } from '@/components/Layout'
 import '@/styles/tailwind.css'
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-XXXXXXXXXX'
+const portrait = {
+  url: 'https://oguzhanoguz.vercel.app/og-image.jpg?v=graduation',
+  width: 485,
+  height: 474,
+  type: 'image/jpeg',
+  alt: 'Oguzhan Oguz at graduation',
+}
 
 export const metadata: Metadata = {
   title: {
@@ -22,22 +29,15 @@ export const metadata: Metadata = {
     description: 'I\'m Oguzhan Oguz, studying Information and Network Engineering master\'s program at KTH Royal Institute of Technology. I\'m interested in image processing, video processing, audio processing, signal processing and AI automation.',
     url: 'https://oguzhanoguz.vercel.app',
     siteName: 'Oguzhan Oguz',
-    images: [
-      {
-        url: 'https://oguzhanoguz.vercel.app/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Oguzhan Oguz - Multimedia Engineer',
-      },
-    ],
+    images: [portrait],
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: 'Oguzhan Oguz - Multimedia Engineer',
     description: 'I\'m Oguzhan Oguz, studying Information and Network Engineering master\'s program at KTH Royal Institute of Technology. I\'m interested in image processing, video processing, audio processing, signal processing and AI automation.',
-    images: ['https://oguzhanoguz.vercel.app/og-image.jpg'],
+    images: [portrait],
   },
   alternates: {
     types: {
