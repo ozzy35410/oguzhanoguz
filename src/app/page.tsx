@@ -5,6 +5,7 @@ import clsx from 'clsx'
 import { Button } from '@/components/Button'
 import { Card } from '@/components/Card'
 import { Container } from '@/components/Container'
+import { dd2414 } from '@/lib/dd2414'
 import {
   GitHubIcon,
   InstagramIcon,
@@ -286,6 +287,7 @@ const highlightedProjects: Array<{
   description: string
   href?: string
   status?: string
+  credits?: string
 }> = [
   {
     title: 'Gaussian Splatting-Based 3D Reconstruction from 2D Ultrasound Images',
@@ -296,12 +298,12 @@ const highlightedProjects: Array<{
     status: 'Planned · February – July 2027',
   },
   {
-    title: 'Degeneracy-Aware LiDAR-Visual-Inertial SLAM',
-    eyebrow: 'KTH Project · July 2026 - Present',
-    note: 'LiDAR + camera + IMU · state estimation',
-    description:
-      'Working with Yixi Cai on robust state estimation when sensor measurements become less informative.',
-    status: 'In progress',
+    title: dd2414.title,
+    eyebrow: `KTH DD2414 · ${dd2414.period} · Completed`,
+    note: 'LPCSF-LIVO · FAST-LIO2 · ALIKED',
+    description: dd2414.description,
+    href: dd2414.href,
+    credits: `Supervisor: ${dd2414.supervisor} · Examiner: ${dd2414.examiner}`,
   },
   {
     title: 'Image Generation Using Flow Matching',
@@ -340,6 +342,11 @@ function HighlightedProjects() {
               </p>
             </div>
             <Card.Description>{project.description}</Card.Description>
+            {project.credits && (
+              <p className="relative z-10 mt-2 text-xs text-zinc-500 dark:text-zinc-400">
+                {project.credits}
+              </p>
+            )}
             {project.href ? (
               <Card.Cta>View project</Card.Cta>
             ) : (

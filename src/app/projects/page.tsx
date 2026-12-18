@@ -4,6 +4,7 @@ import { useState } from 'react'
 
 import { Card } from '@/components/Card'
 import { SimpleLayout } from '@/components/SimpleLayout'
+import { dd2414 } from '@/lib/dd2414'
 
 // Chevron icon for collapsible sections
 function ChevronDownIcon({ className }: { className?: string }) {
@@ -351,6 +352,21 @@ export default function Projects() {
 
           {kthExpanded && (
             <div className="mt-6 space-y-6">
+              <details className="group/course">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-md bg-zinc-50 p-3 text-xl font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 dark:bg-zinc-800/50 dark:text-zinc-200 dark:hover:bg-zinc-700/50 [&::-webkit-details-marker]:hidden">
+                  DD2414 · Robot Perception and State Estimation
+                  <ChevronDownIcon className="h-5 w-5 flex-none text-zinc-500 transition-transform group-open/course:rotate-180" />
+                </summary>
+                <Card as="article" className="mx-3 my-6 max-w-2xl">
+                  <Card.Title as="h4" href={dd2414.href}>{dd2414.title}</Card.Title>
+                  <div className="relative z-10 mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-600 dark:text-zinc-400">
+                    {dd2414.period}
+                    <span className="rounded-full bg-green-100 px-2 py-1 text-xs text-green-800 dark:bg-green-900 dark:text-green-200">Completed</span>
+                  </div>
+                  <Card.Description>{dd2414.description}</Card.Description>
+                  <Card.Cta>View project</Card.Cta>
+                </Card>
+              </details>
               <div>
                 <button
                   type="button"
