@@ -23,15 +23,10 @@ export function ResultsTable({ results }: { results: Result[] }) {
         finished below 1.3 m. With the camera off, four exceeded 5 m and one
         stopped early. On exp01 and exp07, the change was under 2 mm.
       </p>
-      <p className="mt-3 max-w-3xl text-sm leading-6">
-        K3 is my camera-off baseline. U6 compares 3D points. TRS, my final
-        version, uses pixel errors and adaptive landmark uncertainty. I also ran
-        the full FAST-LIVO2 system with its own HILTI settings.
-      </p>
       <div className="mt-6 overflow-x-auto">
         <table
           className="w-full text-right text-xs leading-5 tabular-nums sm:text-sm"
-          aria-describedby="evaluation-notes"
+          aria-describedby="system-notes evaluation-notes"
         >
           <caption className="mb-2 text-left text-sm">
             Median RMSE in metres · Lower is better · Compare systems within
@@ -64,6 +59,9 @@ export function ResultsTable({ results }: { results: Result[] }) {
                 FAST-
                 <wbr />
                 LIVO2
+                <span className="block text-xs font-normal text-zinc-600 dark:text-zinc-400">
+                  Local run
+                </span>
               </th>
             </tr>
           </thead>
@@ -101,6 +99,35 @@ export function ResultsTable({ results }: { results: Result[] }) {
           </tbody>
         </table>
       </div>
+      <dl
+        id="system-notes"
+        className="mt-5 grid gap-x-5 gap-y-3 border-b border-zinc-200 pb-5 text-sm leading-6 sm:grid-cols-[auto_1fr] dark:border-zinc-800"
+      >
+        <dt className="font-semibold text-zinc-800 dark:text-zinc-100">K3</dt>
+        <dd className="-mt-3 sm:mt-0">
+          My tuned FAST-LIO2 baseline uses LiDAR and IMU only.
+        </dd>
+        <dt className="font-semibold text-zinc-800 dark:text-zinc-100">U6</dt>
+        <dd className="-mt-3 sm:mt-0">
+          My earlier camera version adds visual features to K3. It compares
+          each matched keypoint’s 3D position with its stored landmark at the
+          LiDAR scan end time.
+        </dd>
+        <dt className="font-semibold text-teal-800 dark:text-teal-300">TRS</dt>
+        <dd className="-mt-3 sm:mt-0">
+          My final version projects each landmark into the image at the camera
+          timestamp and measures the error in pixels. Landmarks stored when
+          LiDAR geometry was weak receive less weight.
+        </dd>
+        <dt className="font-semibold text-zinc-800 dark:text-zinc-100">
+          FAST-LIVO2
+        </dt>
+        <dd className="-mt-3 sm:mt-0">
+          I ran the full system locally with its own HILTI settings and
+          evaluated its trajectories using the same metrics as the other
+          systems.
+        </dd>
+      </dl>
       <div
         id="evaluation-notes"
         className="mt-4 max-w-3xl space-y-2 text-sm leading-6"
