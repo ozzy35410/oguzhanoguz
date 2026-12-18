@@ -301,7 +301,8 @@ const highlightedProjects: Array<{
     title: dd2414.title,
     eyebrow: `KTH DD2414 · ${dd2414.period} · Completed`,
     note: 'LPCSF-LIVO · FAST-LIO2 · ALIKED',
-    description: dd2414.description,
+    description:
+      'I compared four visual feature extractors and integrated ALIKED into FAST-LIO2. Using eight HILTI recordings, I tested whether learned visual features could reduce drift in places where LiDAR struggles to track motion.',
     href: dd2414.href,
     credits: `Supervisor: ${dd2414.supervisor} · Examiner: ${dd2414.examiner}`,
   },
