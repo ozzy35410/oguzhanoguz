@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { Card } from '@/components/Card'
 import { SimpleLayout } from '@/components/SimpleLayout'
 import { dd2414 } from '@/lib/dd2414'
+import { eq2445 } from '@/lib/eq2445'
 
 // Chevron icon for collapsible sections
 function ChevronDownIcon({ className }: { className?: string }) {
@@ -381,22 +382,16 @@ export default function Projects() {
                 </button>
                 {kthImageGenerationExpanded && (
                   <div className="mt-4">
-                    <ul role="list" className="grid grid-cols-1 gap-x-12 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-                      <Card as="li">
-                        <div className="mb-2 flex items-center gap-2">
-                          <Card.Link href="/projects/image-generation-using-flow-matching">
-                            <h4 className="text-base font-semibold text-zinc-800 dark:text-zinc-100">Image Generation Using Flow Matching</h4>
-                          </Card.Link>
-                        </div>
-                        <div className="mt-2">
-                          <p className="text-sm text-zinc-600 dark:text-zinc-400">EQ2445 Project in Multimedia Processing and Analysis • November 2026 - Present</p>
-                          <span className="mt-2 inline-block rounded-full bg-amber-100 px-2 py-1 text-xs text-amber-800 dark:bg-amber-900 dark:text-amber-200">In progress</span>
-                        </div>
-                        <div className="mt-4">
-                          <Card.Description>Exploring flow matching for image-to-image generation and reconstruction, with image quality evaluated using PSNR, DISTS, and LPIPS.</Card.Description>
-                        </div>
-                      </Card>
-                    </ul>
+                    <Card as="article" className="mx-3 my-6 max-w-2xl">
+                      <Card.Title as="h4" href={eq2445.href}>{eq2445.title}</Card.Title>
+                      <div className="relative z-10 mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-600 dark:text-zinc-400">
+                        {eq2445.period}
+                        <span className="rounded-full bg-green-100 px-2 py-1 text-xs text-green-800 dark:bg-green-900 dark:text-green-200">Completed</span>
+                        <a href={eq2445.github} target="_blank" rel="noopener noreferrer" className="relative z-30 font-medium hover:text-teal-500">GitHub ↗</a>
+                      </div>
+                      <Card.Description>{eq2445.description}</Card.Description>
+                      <Card.Cta>View project</Card.Cta>
+                    </Card>
                   </div>
                 )}
               </div>

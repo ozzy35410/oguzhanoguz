@@ -6,6 +6,7 @@ import { Button } from '@/components/Button'
 import { Card } from '@/components/Card'
 import { Container } from '@/components/Container'
 import { dd2414 } from '@/lib/dd2414'
+import { eq2445 } from '@/lib/eq2445'
 import {
   GitHubIcon,
   InstagramIcon,
@@ -288,6 +289,7 @@ const highlightedProjects: Array<{
   href?: string
   status?: string
   credits?: string
+  github?: string
 }> = [
   {
     title: 'Gaussian Splatting-Based 3D Reconstruction from 2D Ultrasound Images',
@@ -307,13 +309,14 @@ const highlightedProjects: Array<{
     credits: `Supervisor: ${dd2414.supervisor} · Examiner: ${dd2414.examiner}`,
   },
   {
-    title: 'Image Generation Using Flow Matching',
-    eyebrow: 'EQ2445 Project in Multimedia Processing and Analysis',
-    note: 'Flow matching · image generation',
+    title: eq2445.title,
+    eyebrow: `KTH EQ2445 · ${eq2445.period} · Completed`,
+    note: 'Flow matching · U-Net · PyTorch',
     description:
-      'Exploring image-to-image generation with flow matching, with the aim of reconstructing original images and evaluating their quality.',
-    href: '/projects/image-generation-using-flow-matching',
-    status: 'In progress',
+      'Trained two flow-matching models and a direct U-Net to recover noisy photographs, and tested when a generated image is closer to the original. The U-Net had the highest PSNR, while single flow samples brought back more fine texture.',
+    href: eq2445.href,
+    github: eq2445.github,
+    credits: `With ${eq2445.partner} · Supervisor: ${eq2445.supervisor}`,
   },
   {
     title: 'Inside-Out Tracking Sensor Suite',
@@ -349,7 +352,19 @@ function HighlightedProjects() {
               </p>
             )}
             {project.href ? (
-              <Card.Cta>View project</Card.Cta>
+              <div className="flex items-baseline gap-x-5">
+                <Card.Cta>View project</Card.Cta>
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative z-30 text-sm font-medium text-zinc-500 hover:text-teal-500 dark:text-zinc-400"
+                  >
+                    GitHub ↗
+                  </a>
+                )}
+              </div>
             ) : (
               <p className="mt-4 text-xs font-medium text-zinc-500 dark:text-zinc-400">{project.status}</p>
             )}
