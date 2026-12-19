@@ -75,6 +75,34 @@ const sections: {
     subtitle: 'M.Sc. in Information and Network Engineering',
     groups: [
       {
+        code: 'EQ2445',
+        name: 'Project in Multimedia Processing and Analysis',
+        period: eq2445.period,
+        projects: [
+          {
+            name: eq2445.title,
+            slug: 'image-generation-using-flow-matching',
+            description:
+              'Compared two flow-matching models with a direct U-Net on noisy photographs. The U-Net was closest pixel by pixel, while a single flow sample brought back more fine texture.',
+            github: eq2445.github,
+          },
+        ],
+      },
+      {
+        code: 'DD2414',
+        name: 'Engineering Project in Robotics, Perception and Learning',
+        period: dd2414.period,
+        projects: [
+          {
+            name: dd2414.title,
+            slug: 'lpcsf-livo',
+            description:
+              'Added visual features to FAST-LIO2 and tested the filter on eight HILTI recordings. The camera clearly reduced vertical error on one flight of a staircase and made little difference on the next.',
+            github: dd2414.github,
+          },
+        ],
+      },
+      {
         code: 'EQ2341',
         name: 'Pattern Recognition and Machine Learning',
         period: 'Spring 2026',
@@ -230,6 +258,19 @@ const sections: {
     title: 'METU coursework',
     subtitle: 'B.Sc. in Electrical–Electronics Engineering',
     groups: [
+      {
+        code: 'Graduation project',
+        name: '',
+        period: 'Oct 2024 – May 2025',
+        projects: [
+          {
+            name: 'Inside-Out Tracking Sensor Suite',
+            slug: 'inside-out-tracking-sensor-suite',
+            description:
+              'Developed an inside-out tracking system for VR that uses onboard sensors to estimate six-degree-of-freedom head motion without external tracking hardware.',
+          },
+        ],
+      },
       {
         code: 'EE435',
         name: 'Communications I',
