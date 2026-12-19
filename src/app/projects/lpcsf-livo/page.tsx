@@ -81,7 +81,7 @@ export default function VisualOdometryProject() {
               </Button>
               <Button
                 variant="secondary"
-                href="https://github.com/ozzy35410/lpcsf-livo"
+                href={dd2414.github}
                 target="_blank"
                 rel="noopener noreferrer"
               >

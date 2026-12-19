@@ -306,6 +306,7 @@ const highlightedProjects: Array<{
     description:
       'Compared four visual feature extractors and integrated ALIKED into FAST-LIO2. Evaluated the system on eight HILTI recordings to assess whether learned visual features reduce drift when LiDAR geometry provides limited motion constraints.',
     href: dd2414.href,
+    github: dd2414.github,
     credits: `Supervisor: ${dd2414.supervisor} · Examiner: ${dd2414.examiner}`,
   },
   {

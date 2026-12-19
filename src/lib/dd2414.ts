@@ -1,6 +1,7 @@
 export const dd2414 = {
   title: 'LiDAR–Inertial Odometry with Learned Visual Features',
   href: '/projects/lpcsf-livo',
+  github: 'https://github.com/ozzy35410/lpcsf-livo',
   period: 'July – December 2026',
   supervisor: 'Yixi Cai',
   examiner: 'Patric Jensfelt',
